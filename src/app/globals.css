@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #3b82f6;
+  --color-brand-dark: #121212;
+  --color-brand-light: #ffffff;
+
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2.2rem;
+  --radius-5xl: 3rem;
+
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #121212;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-dark {
+  background: rgba(20, 20, 20, 0.8);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.section-container {
+  @apply min-h-screen w-full flex items-center justify-center px-8 md:px-24;
+}
+
+@utility no-scrollbar {
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+
+.filter-title {
+  @apply text-xs font-bold tracking-widest text-zinc-400 mb-3;
+}
+
+.filter-chip {
+  @apply px-3 py-1 text-xs rounded-full border border-white/20 text-zinc-300 transition;
+}
+
+.filter-chip:hover {
+  @apply border-white text-white;
+}
+
+.filter-chip.active {
+  @apply bg-orange-500 border-orange-500 text-white;
+}
+
+
+.section-title {
+  @apply text-sm font-semibold mb-2;
+}
+
+.section-header {
+  @apply text-[13px] font-semibold text-zinc-300 py-2 cursor-pointer flex justify-between items-center;
+}
+
+.checkbox {
+  @apply flex items-center gap-2 text-sm text-zinc-300 cursor-pointer;
+}
+
+.checkbox input {
+  @apply accent-orange-500;
+}
+
+.radio {
+  @apply flex items-center gap-2 text-sm text-zinc-300 cursor-pointer;
+}
+
+.radio input {
+  @apply accent-orange-500;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 14px;
+  width: 14px;
+  background: #3b82f6;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.input {
+  @apply w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-sm outline-none;
+}
+
+.input:focus {
+  @apply border-orange-500;
+}
